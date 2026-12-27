@@ -7,12 +7,15 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var weightSize = 76.0
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 16) {
                     if let problem = bluetoothProblem { bluetoothBanner(problem) }
+                    if let error = model.backupError { backupBanner(error) }
                     hero
                     if let pending = model.pending { confirmCard(pending) }
                     if !isLive, let last = model.weighings.first {
@@ -24,8 +27,8 @@ struct HomeView: View {
                     #endif
                 }
                 .padding(16)
-                .animation(.snappy, value: model.session)
-                .animation(.snappy, value: model.weighings)
+                .animation(reduceMotion ? nil : .snappy, value: model.session)
+                .animation(reduceMotion ? nil : .snappy, value: model.weighings)
             }
             .background(Color.page)
             .navigationTitle("Oggi")
@@ -56,14 +59,14 @@ struct HomeView: View {
                     Text("Analisi della composizione…").foregroundStyle(.secondary)
                 }
                 Button("Salva solo il peso") { model.acceptWeightOnly() }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(.bordered).controlSize(.large)
             case .idle, .finished:
                 if let last = model.weighings.first {
                     caption(last.date.formatted(.relative(presentation: .named)).capitalizedFirst, symbol: "clock")
                     weight(last.weightKg)
                     delta(last)
                 } else {
-                    Image(systemName: "scalemass").font(.system(size: 52)).foregroundStyle(.tint)
+                    Image(systemName: "scalemass").font(.system(size: weightSize * 0.7)).foregroundStyle(.tint).accessibilityHidden(true)
                     Text("Sali sulla bilancia").font(.title2.bold())
                 }
                 Text("Tieni l'app aperta e sali a piedi nudi: la pesata si salva da sola.")
@@ -84,7 +87,7 @@ struct HomeView: View {
     private func weight(_ kg: Double) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(kg.text())
-                .font(.system(size: 76, weight: .semibold, design: .rounded))
+                .font(.system(size: weightSize, weight: .semibold, design: .rounded))
                 .monospacedDigit()
                 .contentTransition(.numericText(value: kg))
                 .minimumScaleFactor(0.5)
@@ -109,21 +112,23 @@ struct HomeView: View {
     private func confirmCard(_ w: Weighing) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Sei tu?").font(.headline)
-            Text("\(w.weightKg.text()) kg è molto diverso dalla tua ultima pesata. La salvo solo se confermi.")
+            Text("\(w.weightKg.text()) kg è molto diverso dalla tua ultima pesata. Verrà salvata solo se confermi.")
                 .foregroundStyle(.secondary)
-            HStack {
-                Button("Sì, salva") { model.confirmPending() }.buttonStyle(.borderedProminent)
-                Button("Scarta", role: .destructive) { model.pending = nil }.buttonStyle(.bordered)
+            AdaptiveStack {
+                Button("Sì, salva") { model.confirmPending() }.buttonStyle(.borderedProminent).tint(.brandFill)
+                Button("Scarta", role: .destructive) { model.pending = nil }.buttonStyle(.bordered).tint(.red)
             }
+            .controlSize(.large)
         }
         .cardStyle()
     }
 
     private func healthRow(_ w: Weighing) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: !model.healthEnabled ? "heart.slash"
-                  : w.needsSync ? "exclamationmark.arrow.triangle.2.circlepath" : "heart.fill")
-                .foregroundStyle(model.healthEnabled && !w.needsSync ? .pink : .secondary)
+        AdaptiveStack {
+            Image(systemName: !model.healthEnabled ? "arrow.triangle.2.circlepath"
+                  : w.needsSync ? "exclamationmark.arrow.triangle.2.circlepath" : "checkmark.circle.fill")
+                .foregroundStyle(model.healthEnabled && !w.needsSync ? .green : .secondary)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(!model.healthEnabled ? "Apple Salute non attivo"
                      : w.needsSync ? "In attesa di Apple Salute" : "Salvato in Apple Salute")
@@ -131,12 +136,15 @@ struct HomeView: View {
                     Text(error).font(.footnote).foregroundStyle(.secondary)
                 }
             }
-            Spacer()
-            if !model.healthEnabled {
-                Button("Attiva") { Task { await model.setHealthEnabled(true) } }
-            } else if w.needsSync {
-                Button("Riprova") { Task { await model.setHealthEnabled(true) } }
+            Spacer(minLength: 0)
+            Group {
+                if !model.healthEnabled {
+                    Button("Attiva") { Task { await model.setHealthEnabled(true) } }
+                } else if w.needsSync {
+                    Button("Riprova") { Task { await model.setHealthEnabled(true) } }
+                }
             }
+            .buttonStyle(.bordered).controlSize(.large)
         }
         .cardStyle()
     }
@@ -156,8 +164,17 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label(text, systemImage: "antenna.radiowaves.left.and.right.slash")
             if model.bluetooth == .unauthorized, let url = URL(string: UIApplication.openSettingsURLString) {
-                Link("Apri Impostazioni", destination: url)
+                Link("Apri Impostazioni", destination: url).buttonStyle(.bordered).controlSize(.large)
             }
+        }
+        .cardStyle()
+    }
+
+    private func backupBanner(_ error: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Backup non riuscito", systemImage: "exclamationmark.triangle").font(.headline)
+            Text(error).foregroundStyle(.secondary)
+            Button("Apri Profilo") { model.tab = .profile }.buttonStyle(.bordered).controlSize(.large)
         }
         .cardStyle()
     }
@@ -178,9 +195,11 @@ struct HomeView: View {
 
 struct MetricsGrid: View {
     let weighing: Weighing
+    @Environment(\.dynamicTypeSize) private var size
 
     var body: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
+        // Due colonne in verticale, di più quando c'è spazio, una sola con i caratteri molto grandi.
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: size.isAccessibilitySize ? 300 : 150), spacing: 12)], spacing: 12) {
             tile("BMI", weighing.bmi.text(), "", "figure")
             if let m = weighing.metrics {
                 tile("Grasso", m.bodyFatPct.text(), "%", "circle.lefthalf.filled")
@@ -202,8 +221,7 @@ struct MetricsGrid: View {
 
     private func tile(_ title: LocalizedStringKey, _ value: String, _ unit: String, _ symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(title, systemImage: symbol).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
-                .minimumScaleFactor(0.8)
+            Label(title, systemImage: symbol).font(.subheadline).foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text(value).font(.system(.title, design: .rounded, weight: .semibold))
                 Text(unit).font(.subheadline).foregroundStyle(.secondary)

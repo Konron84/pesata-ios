@@ -46,7 +46,7 @@ di Laica o di altri produttori: basta il log.
 **Con l'IPA**
 Il file nelle [Release](../../releases) non è firmato da uno sviluppatore: iOS non lo installa direttamente. Va firmato con
 il proprio Apple ID usando uno strumento come AltStore o SideStore. **Questa strada non è stata provata**, e la
-sincronizzazione con Salute potrebbe non funzionare se lo strumento non conserva il permesso HealthKit.
+sincronizzazione con Apple Salute potrebbe non funzionare se lo strumento non conserva il permesso HealthKit.
 
 Con un Apple ID gratuito l'app scade dopo 7 giorni e va rinnovata.
 
@@ -57,7 +57,7 @@ Il file non è cifrato. È un backup, non una sincronizzazione: non usare la ste
 
 ## Limiti
 - L'app deve essere aperta durante la pesata: iOS non consegna in background questo tipo di trasmissione.
-- In Salute finiscono peso, BMI, massa grassa e massa magra. Acqua, muscolo, ossa, grasso viscerale ed età
+- In Apple Salute finiscono peso, BMI, massa grassa e massa magra. Acqua, muscolo, ossa, grasso viscerale ed età
   corporea non hanno un tipo corrispondente. Il metabolismo basale resta nell'app perché si sommerebbe
   all'energia a riposo già registrata da iPhone e Apple Watch.
 - Provata con una Laica PS7003; protocollo e formule sono documentati dagli autori sulla PS7002.

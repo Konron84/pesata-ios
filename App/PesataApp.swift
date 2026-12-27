@@ -33,17 +33,19 @@ struct RootView: View {
             if model.profile == nil {
                 OnboardingView()
             } else {
-                TabView {
-                    HomeView().tabItem { Label("Oggi", systemImage: "scalemass") }
-                    HistoryView().tabItem { Label("Andamento", systemImage: "chart.xyaxis.line") }
-                    SettingsView().tabItem { Label("Profilo", systemImage: "person") }
+                TabView(selection: $model.tab) {
+                    Tab("Oggi", systemImage: "scalemass", value: AppModel.Section.today) { HomeView() }
+                    Tab("Andamento", systemImage: "chart.xyaxis.line", value: .trends) { HistoryView() }
+                    Tab("Profilo", systemImage: "person", value: .profile) { SettingsView() }
+                        .badge(model.backupError == nil ? nil : Text(verbatim: "!"))
                 }
             }
         }
-        .alert("Pesata", isPresented: .init(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } })) {
+        .alert(model.alert?.title ?? "", isPresented: .init(get: { model.alert != nil }, set: { if !$0 { model.alert = nil } }),
+               presenting: model.alert) { _ in
             Button("OK") {}
         } message: {
-            Text(model.alert ?? "")
+            Text($0.message)
         }
     }
 }

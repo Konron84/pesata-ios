@@ -41,13 +41,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata saves your weight, BMI, body fat and lean mass to Health."
+            "value": "Pesata saves your weight, BMI, body fat and lean mass to Apple Health."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata salva in Salute peso, BMI, massa grassa e massa magra."
+            "value": "Pesata salva in Apple Salute peso, BMI, massa grassa e massa magra."
           }
         }
       }

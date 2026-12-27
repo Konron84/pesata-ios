@@ -1,0 +1,16 @@
+{
+  "fill" : { "solid" : "srgb:0.12157,0.40000,0.74902,1.00000" },
+  "groups" : [
+    {
+      "layers" : [ { "fill-specializations" : [ { "appearance" : "dark", "value" : { "solid" : "srgb:1.00000,1.00000,1.00000,1.00000" } } ], "image-name" : "quadrante.svg", "name" : "quadrante" } ],
+      "shadow" : { "kind" : "none", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    },
+    {
+      "layers" : [ { "image-name" : "bilancia.svg", "name" : "bilancia" } ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.5 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "iOS" ] }
+}

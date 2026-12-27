@@ -60,7 +60,7 @@ do not use the same folder with two iPhones.
 
 ## Limitations
 - The app must be open while you weigh yourself: iOS does not deliver this kind of broadcast in the background.
-- Health receives weight, BMI, body fat and lean mass. Water, muscle, bone, visceral fat and body age have no matching type.
+- Apple Health receives weight, BMI, body fat and lean mass. Water, muscle, bone, visceral fat and body age have no matching type.
   Basal metabolism stays in the app because it would add to the resting energy already recorded by iPhone and Apple Watch.
 - Tested with a Laica PS7003; the protocol and formulas were documented by their authors on the PS7002.
 - One profile only; a weight more than 5 kg away from the previous one asks for confirmation. Kilograms only.

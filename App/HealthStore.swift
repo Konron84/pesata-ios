@@ -12,7 +12,7 @@ final class HealthStore {
         var errorDescription: String? {
             switch self {
             case .unavailable: String(localized: "Apple Salute non è disponibile su questo dispositivo.")
-            case .denied: String(localized: "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata.")
+            case .denied: String(localized: "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata.")
             }
         }
     }

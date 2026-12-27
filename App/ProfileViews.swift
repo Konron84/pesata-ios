@@ -5,67 +5,110 @@ import ScaleCore
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// Dati in corso di compilazione: finché manca qualcosa non c'è un profilo, così nessuno parte con valori non suoi.
+struct ProfileDraft {
+    var sex: Sex?
+    var birthDate: Date?
+    var heightCm: Double?
+
+    init() {}
+    init(_ p: Profile) { (sex, birthDate, heightCm) = (p.sex, p.birthDate, p.heightCm) }
+
+    var profile: Profile? {
+        guard let sex, let birthDate, let heightCm else { return nil }
+        return Profile(sex: sex, birthDate: birthDate, heightCm: heightCm)
+    }
+}
+
 struct ProfileFields: View {
     @Environment(AppModel.self) private var model
-    @Binding var profile: Profile
+    @Binding var draft: ProfileDraft
 
     var body: some View {
         Section {
-            Picker("Sesso", selection: $profile.sex) {
-                Text("Uomo").tag(Sex.male)
-                Text("Donna").tag(Sex.female)
+            Picker("Sesso", selection: $draft.sex) {
+                if draft.sex == nil { Text("Scegli").tag(Sex?.none) }
+                Text("Uomo").tag(Sex?.some(.male))
+                Text("Donna").tag(Sex?.some(.female))
             }
-            DatePicker("Data di nascita", selection: $profile.birthDate, in: ...Date.now, displayedComponents: .date)
-            Stepper("Altezza: \(Int(profile.heightCm)) cm", value: $profile.heightCm, in: 100...220)
-            Button("Compila da Apple Salute", systemImage: "heart") {
+            if let birthDate = draft.birthDate {
+                DatePicker("Data di nascita", selection: .init(get: { birthDate }, set: { draft.birthDate = $0 }),
+                           in: ...Date.now, displayedComponents: .date)
+            } else {
+                LabeledContent("Data di nascita") {
+                    Button("Scegli") { draft.birthDate = Calendar.current.date(byAdding: .year, value: -40, to: .now) }
+                }
+            }
+            if draft.heightCm != nil {
+                Picker("Altezza", selection: $draft.heightCm) {
+                    ForEach(100...220, id: \.self) { Text("\($0) cm").tag(Double?.some(Double($0))) }
+                }
+            } else {
+                // Parte da un valore centrale: l'elenco si apre lì e non da 100 cm.
+                LabeledContent("Altezza") { Button("Scegli") { draft.heightCm = 170 } }
+            }
+            Button("Compila da Apple Salute", systemImage: "square.and.arrow.down") {
                 Task {
                     guard let found = await model.readHealthProfile() else { return }
-                    var updated = profile
+                    var updated = draft
                     if let v = found.sex { updated.sex = v }
                     if let v = found.birthDate { updated.birthDate = v }
                     if let v = found.heightCm { updated.heightCm = min(220, max(100, v.rounded())) }
                     if found.sex == nil, found.birthDate == nil, found.heightCm == nil {
-                        model.alert = String(localized: "In Salute non ho trovato (o non posso leggere) sesso, data di nascita e altezza.")
+                        model.alert = .init(title: String(localized: "Nessun dato trovato"),
+                                            message: String(localized: "Sesso, data di nascita e altezza non sono in Apple Salute, oppure Pesata non può leggerli."))
                     }
-                    profile = updated
+                    draft = updated
                 }
             }
         } footer: {
             Text("Servono per calcolare la composizione corporea. Per confrontare i valori con l'app Laica usa gli stessi dati.")
         }
     }
-
-    static var initial: Profile {
-        Profile(sex: .male, birthDate: Calendar.current.date(byAdding: .year, value: -40, to: .now) ?? .now, heightCm: 170)
-    }
 }
 
 struct OnboardingView: View {
     @Environment(AppModel.self) private var model
-    @State private var profile = ProfileFields.initial
+    @State private var draft = ProfileDraft()
     @State private var useHealth = true
+    @State private var pickingBackup = false
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     VStack(alignment: .leading, spacing: 8) {
-                        Image(systemName: "scalemass.fill").font(.largeTitle).foregroundStyle(.tint)
+                        Image(systemName: "scalemass.fill").font(.largeTitle).foregroundStyle(.tint).accessibilityHidden(true)
                         Text("Ciao!").font(.largeTitle.bold())
-                        Text("Dimmi qualcosa di te, poi ti basterà salire sulla bilancia con l'app aperta.")
+                        Text("Inserisci i tuoi dati, poi sali sulla bilancia con l'app aperta.")
                             .foregroundStyle(.secondary)
                     }
                 }
                 .listRowBackground(Color.clear)
-                ProfileFields(profile: $profile)
+                ProfileFields(draft: $draft)
                 Section {
                     Toggle("Salva in Apple Salute", isOn: $useHealth)
                 } footer: {
-                    Text("Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Salute non le prevede.")
+                    Text("Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Apple Salute non le prevede.")
+                }
+                Section {
+                    if model.backupEnabled {
+                        LabeledContent("Pesate recuperate", value: model.weighings.count.formatted())
+                    } else {
+                        Button("Ripristina da un backup", systemImage: "arrow.counterclockwise") { pickingBackup = true }
+                            .fileImporter(isPresented: $pickingBackup, allowedContentTypes: [.folder]) { result in
+                                if case .success(let url) = result { Task { await model.restoreAtSetup(from: url) } }
+                            }
+                    }
+                } footer: {
+                    Text(model.backupEnabled
+                         ? "Il backup continuerà ad aggiornarsi in questa cartella."
+                         : "Facoltativo. Se hai già usato Pesata, scegli la cartella del backup, per esempio in iCloud Drive.")
                 }
             }
-            .safeAreaInset(edge: .bottom) {
+            .bottomBar {
                 Button {
+                    guard let profile = draft.profile else { return }
                     Task {
                         // Prima il profilo: la configurazione non resta appesa a Salute.
                         model.save(profile)
@@ -75,9 +118,9 @@ struct OnboardingView: View {
                 } label: {
                     Text("Inizia").frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent).controlSize(.large)
+                .buttonStyle(.borderedProminent).controlSize(.large).tint(.brandFill)
+                .disabled(draft.profile == nil)
                 .padding(16)
-                .background(.bar)
             }
         }
     }
@@ -89,10 +132,10 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                ProfileFields(profile: .init(get: { model.profile ?? ProfileFields.initial },
-                                             set: { model.save($0) }))
+                ProfileFields(draft: .init(get: { model.profile.map(ProfileDraft.init) ?? ProfileDraft() },
+                                           set: { if let p = $0.profile { model.save(p) } }))
                 Section {
-                    Toggle("Sincronizza con Salute", isOn: .init(
+                    Toggle("Sincronizza con Apple Salute", isOn: .init(
                         get: { model.healthEnabled },
                         set: { on in Task { await model.setHealthEnabled(on) } }))
                     if model.healthEnabled, let error = model.healthError {
@@ -105,6 +148,7 @@ struct SettingsView: View {
                 }
                 BackupSection()
                 Section {
+                    NavigationLink("Significato delle misure") { MetricsGuideView() }
                     NavigationLink("Diagnostica bilancia") { DiagnosticsView() }
                     NavigationLink("Scrivi su GitHub") { ReportView() }
                     NavigationLink("Informazioni") { AboutView() }
@@ -129,7 +173,7 @@ struct BackupSection: View {
                 LabeledContent("Ultimo backup",
                                value: model.lastBackup?.formatted(date: .abbreviated, time: .shortened) ?? "–")
                 if let error = model.backupError {
-                    Label(error, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(.red)
+                    Label(error, systemImage: "exclamationmark.triangle").font(.footnote)
                 } else if let info = model.backupInfo, !info.isInICloud {
                     Label("Questa cartella non è in iCloud Drive.", systemImage: "exclamationmark.triangle")
                         .font(.footnote).foregroundStyle(.secondary)

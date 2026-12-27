@@ -33,8 +33,8 @@ struct HistoryView: View {
         var id: Self { self }
         var name: String {
             switch self {
-            case .month: String(localized: "30 g")
-            case .quarter: String(localized: "90 g")
+            case .month: String(localized: "1 mese")
+            case .quarter: String(localized: "3 mesi")
             case .year: String(localized: "1 anno")
             case .all: String(localized: "Tutto")
             }
@@ -59,6 +59,9 @@ struct HistoryView: View {
     @State private var metric = Metric.weight
     @State private var range = Range.quarter
     @State private var selectedDate: Date?
+    @State private var deleting: UUID?
+    @Environment(\.dynamicTypeSize) private var size
+    @ScaledMetric private var chartHeight = 210.0
 
     var body: some View {
         NavigationStack {
@@ -79,24 +82,28 @@ struct HistoryView: View {
         List {
             Section {
                 VStack(spacing: 14) {
-                    Picker("Periodo", selection: $range) { ForEach(Range.allCases) { Text($0.name).tag($0) } }
-                    Picker("Misura", selection: $metric) { ForEach(Metric.allCases) { Text($0.name).tag($0) } }
+                    // Il controllo segmentato non ingrandisce il testo: con i caratteri molto grandi serve un menu.
+                    if size.isAccessibilitySize {
+                        VStack(alignment: .leading) { pickers }.pickerStyle(.menu).buttonStyle(.borderless)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        pickers.pickerStyle(.segmented)
+                    }
                     chart
                 }
-                .pickerStyle(.segmented)
                 .padding(.vertical, 6)
             }
             Section("Pesate") {
                 ForEach(model.weighings) { w in
                     NavigationLink(value: w.id) {
-                        HStack {
+                        AdaptiveStack(spacing: 6) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(dayText(w.date))
                                 Text(w.date.formatted(date: .omitted, time: .shortened))
                                     .font(.footnote).foregroundStyle(.secondary)
                             }
-                            Spacer()
-                            VStack(alignment: .trailing, spacing: 2) {
+                            Spacer(minLength: 0)
+                            VStack(alignment: size.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
                                 Text("\(w.weightKg.text()) kg").fontWeight(.semibold).monospacedDigit()
                                 if let fat = w.metrics?.bodyFatPct {
                                     Text("\(fat.text())% grasso").font(.footnote).foregroundStyle(.secondary)
@@ -104,12 +111,21 @@ struct HistoryView: View {
                             }
                         }
                     }
-                }
-                .onDelete { offsets in
-                    offsets.map { model.weighings[$0] }.forEach(model.delete)
+                    .swipeActions {
+                        // Senza ruolo distruttivo: la riga sparisce solo dopo la conferma.
+                        Button("Elimina", systemImage: "trash") { deleting = w.id }.tint(.red)
+                    }
+                    .deleteConfirmation(w, isPresented: .init(get: { deleting == w.id }, set: { if !$0 { deleting = nil } })) {
+                        model.delete(w)
+                    }
                 }
             }
         }
+    }
+
+    @ViewBuilder private var pickers: some View {
+        Picker("Periodo", selection: $range) { ForEach(Range.allCases) { Text($0.name).tag($0) } }
+        Picker("Misura", selection: $metric) { ForEach(Metric.allCases) { Text($0.name).tag($0) } }
     }
 
     /// L'anno compare solo se non è quello in corso.
@@ -172,24 +188,28 @@ struct HistoryView: View {
                                  series: .value("Serie", "Pesate"))
                             .lineStyle(.init(lineWidth: trend.isEmpty ? 2 : 1, lineCap: .round, lineJoin: .round))
                             .foregroundStyle(trend.isEmpty ? Color.brand : .secondary.opacity(0.45))
-                        if !trend.isEmpty {
-                            PointMark(x: .value("Data", p.date), y: .value(metric.name, p.value))
-                                .symbolSize(14).foregroundStyle(Color.secondary.opacity(0.7))
-                        }
+                            .accessibilityHidden(true)
+                        PointMark(x: .value("Data", p.date), y: .value(metric.name, p.value))
+                            .symbolSize(14).foregroundStyle(trend.isEmpty ? Color.brand : Color.secondary.opacity(0.7))
+                            .accessibilityLabel(p.date.formatted(date: .long, time: .shortened))
+                            .accessibilityValue("\(p.value.text()) \(metric.unit)")
                     }
                     ForEach(trend, id: \.date) { p in
                         LineMark(x: .value("Data", p.date), y: .value("Tendenza", p.value),
                                  series: .value("Serie", "Tendenza"))
                             .lineStyle(.init(lineWidth: 3, lineCap: .round, lineJoin: .round))
                             .foregroundStyle(Color.brand)
+                            .accessibilityHidden(true)
                     }
                     if let selected {
                         RuleMark(x: .value("Data", selected.date))
                             .foregroundStyle(.secondary.opacity(0.5)).lineStyle(.init(lineWidth: 1))
+                            .accessibilityHidden(true)
                     }
                     PointMark(x: .value("Data", shown.date), y: .value(metric.name, shown.value))
                         .symbolSize(80)
                         .foregroundStyle(trend.isEmpty ? Color.brand : .secondary)
+                        .accessibilityHidden(true)
                 }
                 .chartYScale(domain: low...high)
                 .chartXSelection(value: $selectedDate)
@@ -206,9 +226,11 @@ struct HistoryView: View {
                     AxisGridLine().foregroundStyle(.secondary.opacity(0.2))
                     AxisValueLabel()
                 } }
-                .frame(height: 210)
+                .frame(height: min(chartHeight, 320))
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Grafico \(metric.name): da \(first.value.text()) a \(last.value.text()) \(metric.unit), dal \(first.date.formatted(date: .long, time: .omitted)) al \(last.date.formatted(date: .long, time: .omitted))")
                 if !trend.isEmpty {
-                    HStack(spacing: 16) {
+                    AdaptiveStack(spacing: 16) {
                         HStack(spacing: 6) {
                             Circle().fill(.secondary).frame(width: 6, height: 6)
                             Text("Pesate")
@@ -223,7 +245,19 @@ struct HistoryView: View {
                 }
             }
         } else {
-            Text("Nessun dato in questo periodo").foregroundStyle(.secondary).frame(height: 210)
+            Text("Nessun dato in questo periodo").foregroundStyle(.secondary).frame(height: min(chartHeight, 320))
+        }
+    }
+}
+
+extension View {
+    /// L'eliminazione non si può annullare e tocca anche Apple Salute: va confermata.
+    func deleteConfirmation(_ w: Weighing, isPresented: Binding<Bool>, delete: @escaping () -> Void) -> some View {
+        confirmationDialog("Eliminare la pesata?", isPresented: isPresented, titleVisibility: .visible) {
+            Button("Elimina", role: .destructive, action: delete)
+        } message: {
+            Text(w.syncedRevision == nil ? "Non potrai recuperarla."
+                                         : "Verrà rimossa anche da Apple Salute e non potrai recuperarla.")
         }
     }
 }
@@ -232,6 +266,7 @@ struct DetailView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @State private var confirming = false
+    @ScaledMetric(relativeTo: .largeTitle) private var weightSize = 52.0
     let id: UUID
 
     var body: some View {
@@ -239,16 +274,14 @@ struct DetailView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     Text("\(w.weightKg.text()) kg")
-                        .font(.system(size: 52, weight: .semibold, design: .rounded)).padding(.vertical, 8)
+                        .font(.system(size: weightSize, weight: .semibold, design: .rounded))
+                        .minimumScaleFactor(0.5).lineLimit(1).padding(.vertical, 8)
                     MetricsGrid(weighing: w)
                     Button("Elimina pesata", role: .destructive) { confirming = true }
-                        .confirmationDialog("Eliminare la pesata?", isPresented: $confirming, titleVisibility: .visible) {
-                            Button("Elimina", role: .destructive) {
-                                dismiss()
-                                model.delete(w)
-                            }
-                        } message: {
-                            Text("Verrà rimossa anche da Apple Salute.")
+                        .buttonStyle(.bordered).controlSize(.large).tint(.red)
+                        .deleteConfirmation(w, isPresented: $confirming) {
+                            dismiss()
+                            model.delete(w)
                         }
                         .padding(.top, 8)
                 }

@@ -18,7 +18,13 @@ final class AppModel {
     private(set) var healthEnabled: Bool
     private(set) var healthError: String?
     private(set) var lastPacket: ScaleScanner.Packet?
-    var alert: String?
+    struct Notice {
+        let title: String
+        let message: String
+    }
+    var alert: Notice?
+    enum Section { case today, trends, profile }
+    var tab = Section.today
     private(set) var backupInfo: BackupFolder.Info?
     private(set) var backupError: String?
     private(set) var lastBackup: Date? {
@@ -160,6 +166,7 @@ final class AppModel {
         weighings.append(w)
         weighings.sort { $0.date > $1.date }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
+        AccessibilityNotification.Announcement(String(localized: "Pesata salvata: \(w.weightKg.text()) kg")).post()
         commit()
     }
 
@@ -185,7 +192,7 @@ final class AppModel {
 
     func readHealthProfile() async -> (sex: Sex?, birthDate: Date?, heightCm: Double?)? {
         do { return try await health.readProfile() } catch {
-            alert = error.localizedDescription
+            alert = .init(title: String(localized: "Lettura non riuscita"), message: error.localizedDescription)
             return nil
         }
     }
@@ -247,9 +254,23 @@ final class AppModel {
             backupError = nil
             backupFolder = folder
             commit()
-            if added > 0 { alert = Self.restoredText(added) }
+            if added > 0 { alert = Self.restored(added) }
         } catch {
-            alert = String(localized: "Backup non attivato: \(error.localizedDescription)")
+            alert = .init(title: String(localized: "Backup non attivato"), message: error.localizedDescription)
+        }
+    }
+
+    /// Al primo avvio: recupera lo storico e riattiva il backup, ma solo se nella cartella ce n'è già uno.
+    func restoreAtSetup(from url: URL) async {
+        do {
+            guard try await BackupFolder(picked: url).read() != nil else {
+                alert = .init(title: String(localized: "Nessun backup trovato"),
+                              message: String(localized: "In questa cartella non c'è un backup di Pesata."))
+                return
+            }
+            await enableBackup(in: url)
+        } catch {
+            alert = .init(title: String(localized: "Ripristino non riuscito"), message: error.localizedDescription)
         }
     }
 
@@ -265,18 +286,19 @@ final class AppModel {
         do {
             let added = merge(try WeighingBackup.decode(try await BackupFolder.readPicked(url)))
             commit()
-            alert = Self.restoredText(added)
+            alert = Self.restored(added)
         } catch {
-            alert = String(localized: "Ripristino non riuscito: \(error.localizedDescription)")
+            alert = .init(title: String(localized: "Ripristino non riuscito"), message: error.localizedDescription)
         }
     }
 
-    private static func restoredText(_ added: Int) -> String {
-        switch added {
+    private static func restored(_ added: Int) -> Notice {
+        let text = switch added {
         case 0: String(localized: "Tutte le pesate del backup erano già presenti.")
         case 1: String(localized: "1 pesata recuperata dal backup.")
         default: String(localized: "\(added) pesate recuperate dal backup.")
         }
+        return .init(title: String(localized: "Ripristino completato"), message: text)
     }
 
     private func merge(_ backup: WeighingBackup) -> Int {
@@ -305,8 +327,7 @@ final class AppModel {
             }
             backupError = nil
         } catch {
-            // Si riprova alla prossima apertura o pesata; l'avviso compare solo la prima volta.
-            if backupError == nil { alert = String(localized: "Backup non riuscito: \(error.localizedDescription)") }
+            // Si riprova alla prossima apertura o pesata; intanto lo segnala la schermata Oggi, senza interrompere.
             backupError = error.localizedDescription
         }
         // La cartella è cambiata mentre si scriveva nella precedente.
@@ -332,8 +353,9 @@ final class AppModel {
             // Senza storico il backup buono verrebbe sovrascritto: si riattiva scegliendo di nuovo la cartella.
             let hadBackup = backupFolder != nil
             disableBackup()
-            alert = String(localized: "Lo storico non era leggibile ed è stato messo da parte.")
-                + (hadBackup ? " " + String(localized: "Per recuperarlo riattiva il backup nel Profilo scegliendo la stessa cartella.") : "")
+            alert = .init(title: String(localized: "Storico non leggibile"),
+                          message: String(localized: "Il file è stato messo da parte.")
+                + (hadBackup ? " " + String(localized: "Per recuperarlo riattiva il backup nel Profilo scegliendo la stessa cartella.") : ""))
         }
     }
 
@@ -343,7 +365,7 @@ final class AppModel {
             try JSONEncoder().encode(weighings)
                 .write(to: Self.fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
-            alert = String(localized: "Salvataggio non riuscito: \(error.localizedDescription)")
+            alert = .init(title: String(localized: "Salvataggio non riuscito"), message: error.localizedDescription)
         }
     }
 

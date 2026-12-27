@@ -35,7 +35,7 @@
         }
       }
     },
-    "%@ kg è molto diverso dalla tua ultima pesata. La salvo solo se confermi.": {
+    "%@ kg è molto diverso dalla tua ultima pesata. Verrà salvata solo se confermi.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -47,7 +47,7 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kg è molto diverso dalla tua ultima pesata. La salvo solo se confermi."
+            "value": "%@ kg è molto diverso dalla tua ultima pesata. Verrà salvata solo se confermi."
           }
         }
       }
@@ -65,6 +65,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@%% grasso"
+          }
+        }
+      }
+    },
+    "%lld cm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cm"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld cm"
           }
         }
       }
@@ -103,6 +120,23 @@
         }
       }
     },
+    "1 mese": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 month"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 mese"
+          }
+        }
+      }
+    },
     "1 pesata recuperata dal backup.": {
       "extractionState": "manual",
       "localizations": {
@@ -120,36 +154,19 @@
         }
       }
     },
-    "30 g": {
+    "3 mesi": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "30 d"
+            "value": "3 months"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "30 g"
-          }
-        }
-      }
-    },
-    "90 g": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "90 d"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "90 g"
+            "value": "3 mesi"
           }
         }
       }
@@ -188,19 +205,19 @@
         }
       }
     },
-    "Altezza: %lld cm": {
+    "Altezza": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Height: %lld cm"
+            "value": "Height"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Altezza: %lld cm"
+            "value": "Altezza"
           }
         }
       }
@@ -307,6 +324,23 @@
         }
       }
     },
+    "Apri Profilo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Profile"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Profilo"
+          }
+        }
+      }
+    },
     "Attiva": {
       "extractionState": "manual",
       "localizations": {
@@ -392,36 +426,36 @@
         }
       }
     },
-    "Backup non attivato: %@": {
+    "Backup non attivato": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup not turned on: %@"
+            "value": "Backup not turned on"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup non attivato: %@"
+            "value": "Backup non attivato"
           }
         }
       }
     },
-    "Backup non riuscito: %@": {
+    "Backup non riuscito": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup failed: %@"
+            "value": "Backup failed"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Backup non riuscito: %@"
+            "value": "Backup non riuscito"
           }
         }
       }
@@ -749,23 +783,6 @@
         }
       }
     },
-    "Dimmi qualcosa di te, poi ti basterà salire sulla bilancia con l'app aperta.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tell me a little about yourself. After that, just step on the scale with the app open."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimmi qualcosa di te, poi ti basterà salire sulla bilancia con l'app aperta."
-          }
-        }
-      }
-    },
     "Disattiva backup": {
       "extractionState": "manual",
       "localizations": {
@@ -902,6 +919,23 @@
         }
       }
     },
+    "Facoltativo. Se hai già usato Pesata, scegli la cartella del backup, per esempio in iCloud Drive.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. If you have used Pesata before, choose your backup folder, for example in iCloud Drive."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facoltativo. Se hai già usato Pesata, scegli la cartella del backup, per esempio in iCloud Drive."
+          }
+        }
+      }
+    },
     "Ferma registrazione": {
       "extractionState": "manual",
       "localizations": {
@@ -949,6 +983,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Funziona tutto"
+          }
+        }
+      }
+    },
+    "Grafico %@: da %@ a %@ %@, dal %@ al %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ chart: from %@ to %@ %@, %@ to %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafico %@: da %@ a %@ %@, dal %@ al %@"
           }
         }
       }
@@ -1004,6 +1055,23 @@
         }
       }
     },
+    "Il backup continuerà ad aggiornarsi in questa cartella.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The backup will keep updating in this folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il backup continuerà ad aggiornarsi in questa cartella."
+          }
+        }
+      }
+    },
     "Il backup è stato creato da una versione più recente di Pesata.": {
       "extractionState": "manual",
       "localizations": {
@@ -1055,6 +1123,23 @@
         }
       }
     },
+    "Il file è stato messo da parte.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file has been set aside."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file è stato messo da parte."
+          }
+        }
+      }
+    },
     "Il log contiene il peso: non viene aggiunto da solo. Copialo e incollalo nel campo Log su GitHub.": {
       "extractionState": "manual",
       "localizations": {
@@ -1072,6 +1157,40 @@
         }
       }
     },
+    "Il peso diviso per il quadrato dell'altezza in metri. Non distingue tra grasso e muscolo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight divided by height in metres squared. It does not tell fat from muscle."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il peso diviso per il quadrato dell'altezza in metri. Non distingue tra grasso e muscolo."
+          }
+        }
+      }
+    },
+    "Il peso senza il grasso: muscoli, ossa, organi e acqua.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your weight without fat: muscle, bone, organs and water."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il peso senza il grasso: muscoli, ossa, organi e acqua."
+          }
+        }
+      }
+    },
     "Impedenza": {
       "extractionState": "manual",
       "localizations": {
@@ -1085,23 +1204,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impedenza"
-          }
-        }
-      }
-    },
-    "In Salute non ho trovato (o non posso leggere) sesso, data di nascita e altezza.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sex, date of birth and height were not found in Health, or Pesata cannot read them."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In Salute non ho trovato (o non posso leggere) sesso, data di nascita e altezza."
           }
         }
       }
@@ -1140,6 +1242,23 @@
         }
       }
     },
+    "In questa cartella non c'è un backup di Pesata.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no Pesata backup in this folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In questa cartella non c'è un backup di Pesata."
+          }
+        }
+      }
+    },
     "Informazioni": {
       "extractionState": "manual",
       "localizations": {
@@ -1170,6 +1289,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inizia"
+          }
+        }
+      }
+    },
+    "Inserisci i tuoi dati, poi sali sulla bilancia con l'app aperta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your details, then step on the scale with the app open."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci i tuoi dati, poi sali sulla bilancia con l'app aperta."
+          }
+        }
+      }
+    },
+    "La bilancia misura il peso e l'impedenza, cioè la resistenza del corpo a una debole corrente elettrica. Il resto è stimato da questi valori insieme a sesso, età e altezza: conta più l'andamento nel tempo che il singolo numero.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scale measures weight and impedance, which is how much the body resists a weak electric current. Everything else is estimated from these values together with sex, age and height: the trend over time matters more than any single number."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La bilancia misura il peso e l'impedenza, cioè la resistenza del corpo a una debole corrente elettrica. Il resto è stimato da questi valori insieme a sesso, età e altezza: conta più l'andamento nel tempo che il singolo numero."
           }
         }
       }
@@ -1225,6 +1378,57 @@
         }
       }
     },
+    "La parte del peso data dai muscoli.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share of your weight that is muscle."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La parte del peso data dai muscoli."
+          }
+        }
+      }
+    },
+    "La parte del peso data dal grasso.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share of your weight that is fat."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La parte del peso data dal grasso."
+          }
+        }
+      }
+    },
+    "La parte del peso data dall'acqua. Cambia molto nella giornata.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The share of your weight that is water. It changes a lot during the day."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La parte del peso data dall'acqua. Cambia molto nella giornata."
+          }
+        }
+      }
+    },
     "La tua bilancia non funziona?": {
       "extractionState": "manual",
       "localizations": {
@@ -1238,6 +1442,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "La tua bilancia non funziona?"
+          }
+        }
+      }
+    },
+    "Le calorie che il corpo consuma in un giorno a riposo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The calories your body uses in a day at rest."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le calorie che il corpo consuma in un giorno a riposo."
+          }
+        }
+      }
+    },
+    "Lettura non riuscita": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not read data"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura non riuscita"
           }
         }
       }
@@ -1272,23 +1510,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Licenze di terzi"
-          }
-        }
-      }
-    },
-    "Lo storico non era leggibile ed è stato messo da parte.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your history could not be read and has been set aside."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo storico non era leggibile ed è stato messo da parte."
           }
         }
       }
@@ -1497,6 +1718,23 @@
         }
       }
     },
+    "Nessun backup trovato": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No backup found"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun backup trovato"
+          }
+        }
+      }
+    },
     "Nessun dato in questo periodo": {
       "extractionState": "manual",
       "localizations": {
@@ -1510,6 +1748,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun dato in questo periodo"
+          }
+        }
+      }
+    },
+    "Nessun dato trovato": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data found"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun dato trovato"
           }
         }
       }
@@ -1544,6 +1799,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nome"
+          }
+        }
+      }
+    },
+    "Non potrai recuperarla.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You will not be able to recover it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non potrai recuperarla."
           }
         }
       }
@@ -1684,23 +1956,6 @@
         }
       }
     },
-    "Pesata": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pesata"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pesata"
-          }
-        }
-      }
-    },
     "Pesata non ha il permesso di usare il Bluetooth.": {
       "extractionState": "manual",
       "localizations": {
@@ -1735,19 +1990,19 @@
         }
       }
     },
-    "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata.": {
+    "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata cannot save your weight to Health. Allow it in Health › Profile › Apps › Pesata."
+            "value": "Pesata cannot save your weight to Apple Health. Allow it in the Health app › Profile › Apps › Pesata."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata."
+            "value": "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata."
           }
         }
       }
@@ -1765,6 +2020,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pesata non è un dispositivo medico. Non usarla per diagnosi, terapie o decisioni sulla salute: rivolgiti a un medico."
+          }
+        }
+      }
+    },
+    "Pesata salvata: %@ kg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weighing saved: %@ kg"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata salvata: %@ kg"
           }
         }
       }
@@ -1803,6 +2075,23 @@
         }
       }
     },
+    "Pesate recuperate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weighings restored"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesate recuperate"
+          }
+        }
+      }
+    },
     "Peso": {
       "extractionState": "manual",
       "localizations": {
@@ -1837,19 +2126,19 @@
         }
       }
     },
-    "Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Salute non le prevede.": {
+    "Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Apple Salute non le prevede.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weight, BMI, body fat and lean mass. The other measurements stay in the app because Health has no place for them."
+            "value": "Weight, BMI, body fat and lean mass. The other measurements stay in the app because Apple Health has no place for them."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Salute non le prevede."
+            "value": "Peso, BMI, massa grassa e massa magra. Le altre misure restano nell'app: Apple Salute non le prevede."
           }
         }
       }
@@ -2058,6 +2347,23 @@
         }
       }
     },
+    "Ripristina da un backup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore from a backup"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina da un backup"
+          }
+        }
+      }
+    },
     "Ripristina da un file": {
       "extractionState": "manual",
       "localizations": {
@@ -2075,19 +2381,36 @@
         }
       }
     },
-    "Ripristino non riuscito: %@": {
+    "Ripristino completato": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore failed: %@"
+            "value": "Restore complete"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ripristino non riuscito: %@"
+            "value": "Ripristino completato"
+          }
+        }
+      }
+    },
+    "Ripristino non riuscito": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore failed"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristino non riuscito"
           }
         }
       }
@@ -2177,19 +2500,19 @@
         }
       }
     },
-    "Salvataggio non riuscito: %@": {
+    "Salvataggio non riuscito": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could not save: %@"
+            "value": "Could not save"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salvataggio non riuscito: %@"
+            "value": "Salvataggio non riuscito"
           }
         }
       }
@@ -2224,6 +2547,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scarta"
+          }
+        }
+      }
+    },
+    "Scegli": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli"
           }
         }
       }
@@ -2381,6 +2721,23 @@
         }
       }
     },
+    "Sesso, data di nascita e altezza non sono in Apple Salute, oppure Pesata non può leggerli.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sex, date of birth and height are not in Apple Health, or Pesata cannot read them."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesso, data di nascita e altezza non sono in Apple Salute, oppure Pesata non può leggerli."
+          }
+        }
+      }
+    },
     "Si apre GitHub con il modulo già compilato. Serve un account gratuito, e nulla viene inviato finché non confermi lì. Le segnalazioni sono pubbliche: non scrivere dati personali.": {
       "extractionState": "manual",
       "localizations": {
@@ -2398,19 +2755,36 @@
         }
       }
     },
-    "Sincronizza con Salute": {
+    "Significato delle misure": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sync with Health"
+            "value": "What the measurements mean"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sincronizza con Salute"
+            "value": "Significato delle misure"
+          }
+        }
+      }
+    },
+    "Sincronizza con Apple Salute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync with Apple Health"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sincronizza con Apple Salute"
           }
         }
       }
@@ -2479,6 +2853,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stato"
+          }
+        }
+      }
+    },
+    "Storico non leggibile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History could not be read"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storico non leggibile"
           }
         }
       }
@@ -2670,6 +3061,57 @@
         }
       }
     },
+    "Un indice ricavato dalle altre misure, non un dato medico.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An index derived from the other measurements, not medical data."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un indice ricavato dalle altre misure, non un dato medico."
+          }
+        }
+      }
+    },
+    "Una stima del grasso attorno agli organi dell'addome.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An estimate of the fat around the organs in your abdomen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una stima del grasso attorno agli organi dell'addome."
+          }
+        }
+      }
+    },
+    "Una stima del peso dei minerali nelle ossa.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An estimate of the weight of the minerals in your bones."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una stima del peso dei minerali nelle ossa."
+          }
+        }
+      }
+    },
     "Uomo": {
       "extractionState": "manual",
       "localizations": {
@@ -2704,19 +3146,19 @@
         }
       }
     },
-    "Verrà rimossa anche da Apple Salute.": {
+    "Verrà rimossa anche da Apple Salute e non potrai recuperarla.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It will also be removed from Apple Health."
+            "value": "It will also be removed from Apple Health, and you will not be able to recover it."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verrà rimossa anche da Apple Salute."
+            "value": "Verrà rimossa anche da Apple Salute e non potrai recuperarla."
           }
         }
       }
