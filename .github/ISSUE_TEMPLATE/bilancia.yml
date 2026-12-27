@@ -1,6 +1,6 @@
-name: Prova con una bilancia / Scale report
-description: Funziona o non funziona con la tua bilancia? / Does it work with your scale?
-title: "[Bilancia] marca e modello"
+name: Com'è andata? / Test report
+description: Prove riuscite o fallite con la tua bilancia e il tuo iPhone / Successes or failures with your scale and iPhone
+title: "[Test] "
 labels: [bilancia]
 body:
   - type: markdown

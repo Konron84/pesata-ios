@@ -9,14 +9,29 @@ Health automatically. Free, open source, no account, no ads, no server. Availabl
 > tested on, a Laica PS7003, but it has had no professional review. Use it at your own risk, with no warranty: see
 > [Disclaimer](#disclaimer).
 
-## Have a different scale? Try it
-So far it has only been tested with a **Laica PS7003**. Other scales that broadcast under the Bluetooth name `YoHealth` might
-work too, even if sold under another brand. Tell us how yours does, even if it works:
-1. In Pesata open **Profile › Scale diagnostics › Record a log for a report** and weigh yourself.
-2. Review the log: it contains your weight and the names of nearby Bluetooth devices.
-3. [Open a report](../../issues/new/choose) with brand, model and log. Reports are public.
+## Why it exists
+I own a Laica PS7003. The official app was not for me and, in the version I used (December 2026), I found no Apple Health sync.
+So I made Pesata for my own use, and I share it for free in case it helps others. This is personal experience and taste, not
+a judgement on the quality of Laica's products or services.
 
-If you do not want to publish your weight, record the log while weighing an object.
+## We need your help
+Pesata has only really been tested with **one Laica PS7003 and an iPhone 13 on iOS 27**. Other screen sizes have only been checked
+in the simulator. We want to hear about **both successes and failures**:
+- **other scales**: for example Laica PS7002, PS7004 and PS7020, or any scale that shows up as `YoHealth` over Bluetooth, even
+  under another brand. They might work, but we do not know;
+- **other iPhones and iOS versions**, from iOS 18 on;
+- **suggestions** about features, design and translations.
+
+[**Open a report**](../../issues/new/choose): scale model, iPhone, iOS and how it went are enough.
+
+### How to send a log
+Mostly useful if the scale is not detected or the values are wrong:
+1. In Pesata open **Profile › Scale diagnostics › Record a log for a report** and weigh yourself.
+2. Review the log: it contains your weight and the names of nearby Bluetooth devices. Remove anything you do not want to show.
+3. Paste it into the report. **Reports are public.**
+
+If you do not want to publish your weight, record the log while weighing an object. Do not attach apps, firmware, manuals or
+other material from Laica or other manufacturers: the log is enough.
 
 ## Structure
 - `App/`: interface, Bluetooth, Apple Health
@@ -56,11 +71,19 @@ them on. The log is shared only if you share it.
 - **Not a medical device.** Do not use it for diagnosis, treatment or health decisions: ask a doctor.
 - Body composition is an estimate. People with a pacemaker or other implanted devices must not use impedance measurement;
   always follow the scale's manual.
-- The software is provided "as is", without warranty and without liability of the authors, to the extent permitted by law:
-  see [LICENSE](LICENSE).
-- **Independent project, not affiliated with, sponsored or endorsed by Laica S.p.A. or YoHealth.** The names belong to their
-  respective owners and are used only to indicate compatibility. This repository contains no logos, images, software or
-  firmware from those companies. If you own rights and see a problem, please open an issue.
+- **No warranty.** The software is provided "as is". To the extent permitted by law, the authors are not liable for damage,
+  data loss, wrong values, malfunctions or any other consequence of its use: see [LICENSE](LICENSE).
+
+### Relationship with Laica and YoHealth
+- **Independent, non-commercial project, not affiliated with, sponsored or endorsed by Laica S.p.A. or YoHealth.** This is not
+  an official app. Please do not contact Laica for support with Pesata: they have nothing to do with it.
+- The names belong to their respective owners and are used only to indicate compatibility.
+- The purpose is interoperability: reading the data your own scale broadcasts over Bluetooth. Pesata only receives, does not
+  modify the scale and does not connect to Laica servers or accounts.
+- This repository contains no logos, images, apps, code or firmware from those companies. The protocol and formulas come from
+  independent research published under the MIT license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- Do you own rights and see a problem? [Open an issue](../../issues/new/choose): we will look at it in good faith and fix or
+  remove whatever is needed.
 
 ## License
 Copyright (C) 2026 Konron84. Free software under the [GNU GPL v3](LICENSE) or later: you may use, modify and redistribute it,

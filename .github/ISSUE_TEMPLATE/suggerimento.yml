@@ -1,0 +1,13 @@
+name: Suggerimento / Suggestion
+description: Funzioni, grafica, traduzioni / Features, design, translations
+title: "[Idea] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "Questa pagina è pubblica: non inserire dati personali. / This page is public: do not include personal data."
+  - type: textarea
+    id: idea
+    attributes:
+      label: Cosa miglioreresti? / What would you improve?
+    validations: { required: true }
