@@ -12,7 +12,7 @@ final class HealthStore {
         var errorDescription: String? {
             switch self {
             case .unavailable: String(localized: "Apple Salute non è disponibile su questo dispositivo.")
-            case .denied: String(localized: "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata.")
+            case .denied: String(localized: "Pesata non può scrivere il peso in Apple Salute. Attivalo in Impostazioni › Privacy e sicurezza › Salute › Pesata.")
             }
         }
     }
@@ -29,16 +29,16 @@ final class HealthStore {
     func requestWriteAccess() async throws {
         guard HKHealthStore.isHealthDataAvailable() else { throw HealthError.unavailable }
         try await store.requestAuthorization(toShare: Set(Self.written), read: [])
-        guard canWriteWeight else { throw HealthError.denied }
+        try checkWriteAccess()
     }
 
-    var canWriteWeight: Bool {
-        HKHealthStore.isHealthDataAvailable() && store.authorizationStatus(for: Self.weight) == .sharingAuthorized
+    func checkWriteAccess() throws {
+        guard HKHealthStore.isHealthDataAvailable() else { throw HealthError.unavailable }
+        guard store.authorizationStatus(for: Self.weight) == .sharingAuthorized else { throw HealthError.denied }
     }
 
     func save(_ w: Weighing) async throws {
-        guard HKHealthStore.isHealthDataAvailable() else { throw HealthError.unavailable }
-        guard canWriteWeight else { throw HealthError.denied }
+        try checkWriteAccess()
 
         var values: [(HKQuantityType, HKUnit, Double)] = [
             (Self.weight, .gramUnit(with: .kilo), w.weightKg),

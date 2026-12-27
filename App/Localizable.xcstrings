@@ -1990,19 +1990,19 @@
         }
       }
     },
-    "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata.": {
+    "Pesata non può scrivere il peso in Apple Salute. Attivalo in Impostazioni › Privacy e sicurezza › Salute › Pesata.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata cannot save your weight to Apple Health. Allow it in the Health app › Profile › Apps › Pesata."
+            "value": "Pesata cannot save your weight to Apple Health. Allow it in Settings › Privacy & Security › Health › Pesata."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pesata non può scrivere il peso in Apple Salute. Attivalo nell'app Salute › Profilo › App › Pesata."
+            "value": "Pesata non può scrivere il peso in Apple Salute. Attivalo in Impostazioni › Privacy e sicurezza › Salute › Pesata."
           }
         }
       }

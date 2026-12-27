@@ -217,6 +217,8 @@ final class AppModel {
         isSyncing = true
         defer { isSyncing = false }
         do {
+            // Anche senza nulla da inviare: altrimenti un permesso negato non si vedrebbe.
+            try health.checkWriteAccess()
             while let id = pendingDeletes.first {
                 try await health.delete(id)
                 pendingDeletes.removeAll { $0 == id }
