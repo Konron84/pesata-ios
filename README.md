@@ -1,75 +1,74 @@
 # Pesata
 
-App iPhone (iOS 18+) che riceve via Bluetooth le pesate delle bilance Laica/YoHealth e le salva da sola in Apple Salute.
-Gratuita, open source, senza account, pubblicità o server.
+**English** | [Italiano](README.it.md)
 
-*English: unofficial iPhone app that reads Laica/YoHealth Bluetooth scales and saves to Apple Health. The app is in
-Italian. Reports about other scales are welcome in English: see [Issues](../../issues/new/choose).*
+Unofficial iPhone app (iOS 18+) that receives weighings from Laica/YoHealth Bluetooth scales and saves them to Apple
+Health automatically. Free, open source, no account, no ads, no server. Available in English and Italian.
 
-> **Progetto amatoriale, 100% vibe coded.** Tutto il codice è stato scritto da un'intelligenza artificiale (Claude Opus
-> 5.6). Funziona con la bilancia su cui è stato provato, una Laica PS7003, ma non ha avuto una revisione professionale.
-> Lo usi a tuo rischio, senza alcuna garanzia: vedi [Avvertenze](#avvertenze).
+> **Hobby project, 100% vibe coded.** All the code was written by an AI (Claude Opus 5.6). It works with the scale it was
+> tested on, a Laica PS7003, but it has had no professional review. Use it at your own risk, with no warranty: see
+> [Disclaimer](#disclaimer).
 
-## Hai un'altra bilancia? Provala
-Finora è provata solo con una **Laica PS7003**. Facci sapere come va con la tua, anche se funziona:
-1. In Pesata apri **Profilo › Diagnostica bilancia › Registra per una segnalazione** e pesati.
-2. Rileggi il log: contiene il peso e i nomi dei dispositivi Bluetooth vicini.
-3. [Apri una segnalazione](../../issues/new/choose) con marca, modello e log. Le segnalazioni sono pubbliche.
+## Have a different scale? Try it
+So far it has only been tested with a **Laica PS7003**. Other scales that broadcast under the Bluetooth name `YoHealth` might
+work too, even if sold under another brand. Tell us how yours does, even if it works:
+1. In Pesata open **Profile › Scale diagnostics › Record a log for a report** and weigh yourself.
+2. Review the log: it contains your weight and the names of nearby Bluetooth devices.
+3. [Open a report](../../issues/new/choose) with brand, model and log. Reports are public.
 
-Se non vuoi pubblicare il tuo peso, registra il log pesando un oggetto.
+If you do not want to publish your weight, record the log while weighing an object.
 
-## Struttura
-- `App/`: interfaccia, Bluetooth, Apple Salute
-- `ScaleCore/`: decodifica dei pacchetti, calcoli e logica della pesata. Test: `cd ScaleCore && swift test`
+## Structure
+- `App/`: interface, Bluetooth, Apple Health
+- `ScaleCore/`: packet decoding, calculations and weighing logic. Tests: `cd ScaleCore && swift test`
 
-## Installazione
-**Con Xcode (consigliata)**
-1. Crea `Local.xcconfig` accanto a `Config.xcconfig` con una riga: `DEVELOPMENT_TEAM = IL_TUO_TEAM_ID`.
-2. Apri `Pesata.xcodeproj`, collega l'iPhone e premi Run.
+Code comments are in Italian.
 
-**Con l'IPA**
-Il file nelle [Release](../../releases) non è firmato da uno sviluppatore: iOS non lo installa direttamente. Va firmato con
-il proprio Apple ID usando uno strumento come AltStore o SideStore. **Questa strada non è stata provata**, e la
-sincronizzazione con Salute potrebbe non funzionare se lo strumento non conserva il permesso HealthKit.
+## Installation
+**With Xcode (recommended)**
+1. Create `Local.xcconfig` next to `Config.xcconfig` with one line: `DEVELOPMENT_TEAM = YOUR_TEAM_ID`.
+2. Open `Pesata.xcodeproj`, connect your iPhone and press Run.
 
-Con un Apple ID gratuito l'app scade dopo 7 giorni e va rinnovata.
+**With the IPA**
+The file in [Releases](../../releases) is not signed by a developer, so iOS will not install it directly. You need to sign
+it with your own Apple ID using a tool such as AltStore or SideStore. **This route has not been tested**, and Apple Health
+sync may not work if the tool drops the HealthKit permission.
+
+With a free Apple ID the app expires after 7 days and has to be renewed.
 
 ## Backup
-Nel Profilo si sceglie una cartella, di solito in iCloud Drive: Pesata ci salva `Pesata backup.json` dopo ogni
-pesata. Dopo una reinstallazione basta scegliere di nuovo la stessa cartella per recuperare lo storico.
-Il file non è cifrato. È un backup, non una sincronizzazione: non usare la stessa cartella con due iPhone.
+In Profile you choose a folder, usually in iCloud Drive: Pesata saves `Pesata backup.json` there after every weighing. After
+reinstalling, choose the same folder again to get your history back. The file is not encrypted. It is a backup, not a sync:
+do not use the same folder with two iPhones.
 
-## Limiti
-- L'app deve essere aperta durante la pesata: iOS non consegna in background questo tipo di trasmissione.
-- In Salute finiscono peso, BMI, massa grassa e massa magra. Acqua, muscolo, ossa, grasso viscerale ed età
-  corporea non hanno un tipo corrispondente. Il metabolismo basale resta nell'app perché si sommerebbe
-  all'energia a riposo già registrata da iPhone e Apple Watch.
-- Provata con una Laica PS7003; protocollo e formule sono documentati dagli autori sulla PS7002.
-- Un solo profilo; un peso che dista più di 5 kg dal precedente chiede conferma.
-- Le misure di composizione corporea sono stime, non dati medici.
+## Limitations
+- The app must be open while you weigh yourself: iOS does not deliver this kind of broadcast in the background.
+- Health receives weight, BMI, body fat and lean mass. Water, muscle, bone, visceral fat and body age have no matching type.
+  Basal metabolism stays in the app because it would add to the resting energy already recorded by iPhone and Apple Watch.
+- Tested with a Laica PS7003; the protocol and formulas were documented by their authors on the PS7002.
+- One profile only; a weight more than 5 kg away from the previous one asks for confirmation. Kilograms only.
 
 ## Privacy
-Pesata non invia dati a nessuno. Le pesate restano sull'iPhone, in Apple Salute e nella cartella di backup, se li attivi.
-Il log viene condiviso solo se lo fai tu.
+Pesata does not send data to anyone. Weighings stay on your iPhone, in Apple Health and in the backup folder, if you turn
+them on. The log is shared only if you share it.
 
-## Avvertenze
-- **Non è un dispositivo medico.** Non usarla per diagnosi, terapie o decisioni sulla salute: rivolgiti a un medico.
-- La composizione corporea è una stima. Chi porta un pacemaker o altri dispositivi impiantati non deve usare la misura
-  dell'impedenza; segui sempre il manuale della bilancia.
-- Il software è fornito "così com'è", senza garanzie e senza responsabilità degli autori, nei limiti di legge: vedi
-  [LICENSE](LICENSE).
-- **Progetto indipendente, non affiliato, sponsorizzato o approvato da Laica S.p.A. o YoHealth.** I nomi appartengono ai
-  rispettivi titolari e sono usati solo per indicare la compatibilità. Qui non ci sono loghi, immagini, software o
-  firmware di queste aziende. Se sei un titolare di diritti e c'è un problema, apri una segnalazione.
+## Disclaimer
+- **Not a medical device.** Do not use it for diagnosis, treatment or health decisions: ask a doctor.
+- Body composition is an estimate. People with a pacemaker or other implanted devices must not use impedance measurement;
+  always follow the scale's manual.
+- The software is provided "as is", without warranty and without liability of the authors, to the extent permitted by law:
+  see [LICENSE](LICENSE).
+- **Independent project, not affiliated with, sponsored or endorsed by Laica S.p.A. or YoHealth.** The names belong to their
+  respective owners and are used only to indicate compatibility. This repository contains no logos, images, software or
+  firmware from those companies. If you own rights and see a problem, please open an issue.
 
-## Licenza
-Copyright (C) 2026 Konron84. Software libero con licenza [GNU GPL v3](LICENSE) o successiva: puoi usarlo, modificarlo e
-ridistribuirlo, ma chi lo ridistribuisce, anche modificato, deve mantenere la nota di copyright, fornire il codice
-sorgente e usare la stessa licenza. Le parti di terzi restano sotto la loro licenza MIT: vedi
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## License
+Copyright (C) 2026 Konron84. Free software under the [GNU GPL v3](LICENSE) or later: you may use, modify and redistribute it,
+but anyone who redistributes it, modified or not, must keep the copyright notice, provide the source code and use the same
+license. Third-party parts remain under their MIT license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Crediti
-App realizzata interamente con Claude Opus 5.6 (Anthropic), tramite Claude Code.
+## Credits
+App made entirely with Claude Opus 5.6 (Anthropic), using Claude Code.
 
-Protocollo e formule: https://github.com/piggei/laica-ps7002-ble-research (MIT, vedi
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Altro riferimento: https://github.com/giazack/Laica-BLE-Scale
+Protocol and formulas: https://github.com/piggei/laica-ps7002-ble-research (MIT, see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Other reference: https://github.com/giazack/Laica-BLE-Scale

@@ -9,8 +9,8 @@ public struct WeighingBackup: Codable, Sendable {
         case unreadable, newerVersion
         public var errorDescription: String? {
             switch self {
-            case .unreadable: "Il file non è un backup di Pesata leggibile."
-            case .newerVersion: "Il backup è stato creato da una versione più recente di Pesata."
+            case .unreadable: String(localized: "Il file non è un backup di Pesata leggibile.")
+            case .newerVersion: String(localized: "Il backup è stato creato da una versione più recente di Pesata.")
             }
         }
     }

@@ -40,7 +40,7 @@ public struct CaptureLog: Sendable {
     }
 
     public func report(app: String, system: String) -> String {
-        (["Pesata \(app), iOS \(system)", "secondi | dispositivo | nome | dati | servizi | connettibile | segnale"] + lines)
+        (["Pesata \(app), iOS \(system)", "seconds | device | name | data | services | connectable | signal"] + lines)
             .joined(separator: "\n")
     }
 

@@ -25,7 +25,7 @@ struct ProfileFields: View {
                     if let v = found.birthDate { updated.birthDate = v }
                     if let v = found.heightCm { updated.heightCm = min(220, max(100, v.rounded())) }
                     if found.sex == nil, found.birthDate == nil, found.heightCm == nil {
-                        model.alert = "In Salute non ho trovato (o non posso leggere) sesso, data di nascita e altezza."
+                        model.alert = String(localized: "In Salute non ho trovato (o non posso leggere) sesso, data di nascita e altezza.")
                     }
                     profile = updated
                 }
@@ -165,8 +165,8 @@ struct DiagnosticsView: View {
                     LabeledContent("Ricevuto", value: p.date.formatted(date: .omitted, time: .standard))
                     LabeledContent("Nome", value: p.name ?? "–")
                     LabeledContent("Segnale", value: "\(p.rssi) dBm")
-                    LabeledContent("Connettibile", value: p.connectable.map { $0 ? "sì" : "no" } ?? "–")
-                    LabeledContent("Servizi", value: p.services.isEmpty ? "nessuno" : p.services.joined(separator: ", "))
+                    LabeledContent("Connettibile", value: p.connectable.map { $0 ? String(localized: "sì") : String(localized: "no") } ?? "–")
+                    LabeledContent("Servizi", value: p.services.isEmpty ? String(localized: "nessuno") : p.services.joined(separator: ", "))
                     Text(hex).font(.footnote.monospaced()).textSelection(.enabled)
                 }
                 Section("Decodifica") {

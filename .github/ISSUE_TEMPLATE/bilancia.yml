@@ -39,7 +39,7 @@ body:
     id: log
     attributes:
       label: Log
-      description: "Profilo › Diagnostica bilancia › Registra per una segnalazione"
+      description: "Profilo › Diagnostica bilancia › Registra per una segnalazione / Profile › Scale diagnostics › Record a log for a report"
       render: text
   - type: textarea
     id: notes

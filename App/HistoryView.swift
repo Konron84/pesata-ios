@@ -6,9 +6,17 @@ import ScaleCore
 import SwiftUI
 
 struct HistoryView: View {
-    enum Metric: String, CaseIterable, Identifiable {
-        case weight = "Peso", fat = "Grasso", muscle = "Muscolo", water = "Acqua"
+    enum Metric: CaseIterable, Identifiable {
+        case weight, fat, muscle, water
         var id: Self { self }
+        var name: String {
+            switch self {
+            case .weight: String(localized: "Peso")
+            case .fat: String(localized: "Grasso")
+            case .muscle: String(localized: "Muscolo")
+            case .water: String(localized: "Acqua")
+            }
+        }
         var unit: String { self == .weight ? "kg" : "%" }
         func value(_ w: Weighing) -> Double? {
             switch self {
@@ -20,9 +28,17 @@ struct HistoryView: View {
         }
     }
 
-    enum Range: String, CaseIterable, Identifiable {
-        case month = "30 g", quarter = "90 g", year = "1 anno", all = "Tutto"
+    enum Range: CaseIterable, Identifiable {
+        case month, quarter, year, all
         var id: Self { self }
+        var name: String {
+            switch self {
+            case .month: String(localized: "30 g")
+            case .quarter: String(localized: "90 g")
+            case .year: String(localized: "1 anno")
+            case .all: String(localized: "Tutto")
+            }
+        }
         var days: Double? {
             switch self {
             case .month: 30
@@ -63,8 +79,8 @@ struct HistoryView: View {
         List {
             Section {
                 VStack(spacing: 14) {
-                    Picker("Periodo", selection: $range) { ForEach(Range.allCases) { Text($0.rawValue).tag($0) } }
-                    Picker("Misura", selection: $metric) { ForEach(Metric.allCases) { Text($0.rawValue).tag($0) } }
+                    Picker("Periodo", selection: $range) { ForEach(Range.allCases) { Text($0.name).tag($0) } }
+                    Picker("Misura", selection: $metric) { ForEach(Metric.allCases) { Text($0.name).tag($0) } }
                     chart
                 }
                 .pickerStyle(.segmented)
@@ -143,7 +159,7 @@ struct HistoryView: View {
                         .font(.system(.title, design: .rounded, weight: .semibold)).monospacedDigit()
                     Text(selected != nil || points.count < 2
                          ? shown.date.formatted(date: .long, time: .shortened)
-                         : "\((last.value - first.value).signed()) \(metric.unit) nel periodo")
+                         : String(localized: "\((last.value - first.value).signed()) \(metric.unit) nel periodo"))
                         .font(.subheadline).foregroundStyle(.secondary)
                     if let shownTrend {
                         Text("Tendenza \(shownTrend.text()) \(metric.unit)")
@@ -152,12 +168,12 @@ struct HistoryView: View {
                 }
                 Chart {
                     ForEach(points) { p in
-                        LineMark(x: .value("Data", p.date), y: .value(metric.rawValue, p.value),
+                        LineMark(x: .value("Data", p.date), y: .value(metric.name, p.value),
                                  series: .value("Serie", "Pesate"))
                             .lineStyle(.init(lineWidth: trend.isEmpty ? 2 : 1, lineCap: .round, lineJoin: .round))
                             .foregroundStyle(trend.isEmpty ? Color.brand : .secondary.opacity(0.45))
                         if !trend.isEmpty {
-                            PointMark(x: .value("Data", p.date), y: .value(metric.rawValue, p.value))
+                            PointMark(x: .value("Data", p.date), y: .value(metric.name, p.value))
                                 .symbolSize(14).foregroundStyle(Color.secondary.opacity(0.7))
                         }
                     }
@@ -171,7 +187,7 @@ struct HistoryView: View {
                         RuleMark(x: .value("Data", selected.date))
                             .foregroundStyle(.secondary.opacity(0.5)).lineStyle(.init(lineWidth: 1))
                     }
-                    PointMark(x: .value("Data", shown.date), y: .value(metric.rawValue, shown.value))
+                    PointMark(x: .value("Data", shown.date), y: .value(metric.name, shown.value))
                         .symbolSize(80)
                         .foregroundStyle(trend.isEmpty ? Color.brand : .secondary)
                 }

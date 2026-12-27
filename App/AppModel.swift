@@ -249,7 +249,7 @@ final class AppModel {
             commit()
             if added > 0 { alert = Self.restoredText(added) }
         } catch {
-            alert = "Backup non attivato: \(error.localizedDescription)"
+            alert = String(localized: "Backup non attivato: \(error.localizedDescription)")
         }
     }
 
@@ -267,15 +267,15 @@ final class AppModel {
             commit()
             alert = Self.restoredText(added)
         } catch {
-            alert = "Ripristino non riuscito: \(error.localizedDescription)"
+            alert = String(localized: "Ripristino non riuscito: \(error.localizedDescription)")
         }
     }
 
     private static func restoredText(_ added: Int) -> String {
         switch added {
-        case 0: "Tutte le pesate del backup erano già presenti."
-        case 1: "1 pesata recuperata dal backup."
-        default: "\(added) pesate recuperate dal backup."
+        case 0: String(localized: "Tutte le pesate del backup erano già presenti.")
+        case 1: String(localized: "1 pesata recuperata dal backup.")
+        default: String(localized: "\(added) pesate recuperate dal backup.")
         }
     }
 
@@ -306,7 +306,7 @@ final class AppModel {
             backupError = nil
         } catch {
             // Si riprova alla prossima apertura o pesata; l'avviso compare solo la prima volta.
-            if backupError == nil { alert = "Backup non riuscito: \(error.localizedDescription)" }
+            if backupError == nil { alert = String(localized: "Backup non riuscito: \(error.localizedDescription)") }
             backupError = error.localizedDescription
         }
         // La cartella è cambiata mentre si scriveva nella precedente.
@@ -332,8 +332,8 @@ final class AppModel {
             // Senza storico il backup buono verrebbe sovrascritto: si riattiva scegliendo di nuovo la cartella.
             let hadBackup = backupFolder != nil
             disableBackup()
-            alert = "Lo storico non era leggibile ed è stato messo da parte."
-                + (hadBackup ? " Per recuperarlo riattiva il backup nel Profilo scegliendo la stessa cartella." : "")
+            alert = String(localized: "Lo storico non era leggibile ed è stato messo da parte.")
+                + (hadBackup ? " " + String(localized: "Per recuperarlo riattiva il backup nel Profilo scegliendo la stessa cartella.") : "")
         }
     }
 
@@ -343,7 +343,7 @@ final class AppModel {
             try JSONEncoder().encode(weighings)
                 .write(to: Self.fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch {
-            alert = "Salvataggio non riuscito: \(error.localizedDescription)"
+            alert = String(localized: "Salvataggio non riuscito: \(error.localizedDescription)")
         }
     }
 

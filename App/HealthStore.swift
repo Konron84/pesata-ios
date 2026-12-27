@@ -11,8 +11,8 @@ final class HealthStore {
         case unavailable, denied
         var errorDescription: String? {
             switch self {
-            case .unavailable: "Apple Salute non è disponibile su questo dispositivo."
-            case .denied: "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata."
+            case .unavailable: String(localized: "Apple Salute non è disponibile su questo dispositivo.")
+            case .denied: String(localized: "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata.")
             }
         }
     }
@@ -54,7 +54,7 @@ final class HealthStore {
                 HKQuantitySample(
                     type: type, quantity: .init(unit: unit, doubleValue: value),
                     start: w.date, end: w.date,
-                    device: HKDevice(name: "Bilancia Bluetooth", manufacturer: nil, model: nil, hardwareVersion: nil,
+                    device: HKDevice(name: String(localized: "Bilancia Bluetooth"), manufacturer: nil, model: nil, hardwareVersion: nil,
                                      firmwareVersion: nil, softwareVersion: nil, localIdentifier: nil,
                                      udiDeviceIdentifier: nil),
                     metadata: [HKMetadataKeySyncIdentifier: Self.syncID(w.id, type),

@@ -8,7 +8,7 @@ import Foundation
 struct BackupFolder: Sendable {
     enum FolderError: LocalizedError {
         case unavailable
-        var errorDescription: String? { "La cartella del backup non è più disponibile. Sceglila di nuovo." }
+        var errorDescription: String? { String(localized: "La cartella del backup non è più disponibile. Sceglila di nuovo.") }
     }
 
     static let fileName = "Pesata backup.json"

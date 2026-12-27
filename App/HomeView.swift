@@ -45,11 +45,11 @@ struct HomeView: View {
         VStack(spacing: 10) {
             switch model.session {
             case .measuring(let kg):
-                caption("Misurazione in corso…", symbol: "waveform")
+                caption(String(localized: "Misurazione in corso…"), symbol: "waveform")
                 weight(kg)
                 Text("Resta fermo, a piedi nudi").foregroundStyle(.secondary)
             case .stable(let kg):
-                caption("Peso rilevato", symbol: "checkmark")
+                caption(String(localized: "Peso rilevato"), symbol: "checkmark")
                 weight(kg)
                 HStack(spacing: 8) {
                     ProgressView()
@@ -143,10 +143,10 @@ struct HomeView: View {
 
     private var bluetoothProblem: String? {
         switch model.bluetooth {
-        case .poweredOff: "Il Bluetooth è spento. Attivalo per ricevere le pesate."
-        case .unauthorized: "Pesata non ha il permesso di usare il Bluetooth."
+        case .poweredOff: String(localized: "Il Bluetooth è spento. Attivalo per ricevere le pesate.")
+        case .unauthorized: String(localized: "Pesata non ha il permesso di usare il Bluetooth.")
         #if !targetEnvironment(simulator)
-        case .unsupported: "Questo dispositivo non supporta il Bluetooth LE."
+        case .unsupported: String(localized: "Questo dispositivo non supporta il Bluetooth LE.")
         #endif
         default: nil
         }
@@ -190,7 +190,7 @@ struct MetricsGrid: View {
                 tile("Massa ossea", m.boneMassKg.text(), "kg", "figure.stand")
                 tile("Grasso viscerale", m.visceralFatPct.text(), "%", "circle.dotted")
                 tile("Metabolismo", m.bmrKcal.formatted(), "kcal", "flame")
-                tile("Età corporea", m.bodyAge.formatted(), "anni", "hourglass")
+                tile("Età corporea", m.bodyAge.formatted(), String(localized: "anni"), "hourglass")
             }
         }
         if weighing.metrics == nil {
@@ -200,7 +200,7 @@ struct MetricsGrid: View {
         }
     }
 
-    private func tile(_ title: String, _ value: String, _ unit: String, _ symbol: String) -> some View {
+    private func tile(_ title: LocalizedStringKey, _ value: String, _ unit: String, _ symbol: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(title, systemImage: symbol).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                 .minimumScaleFactor(0.8)
