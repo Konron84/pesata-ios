@@ -171,6 +171,23 @@
         }
       }
     },
+    "Aggiunto in automatico: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added automatically: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunto in automatico: %@"
+          }
+        }
+      }
+    },
     "Altezza: %lld cm": {
       "extractionState": "manual",
       "localizations": {
@@ -324,6 +341,23 @@
         }
       }
     },
+    "Avvertenze": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disclaimer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avvertenze"
+          }
+        }
+      }
+    },
     "Avvia la registrazione e pesati: dura al massimo un minuto. Il log contiene il peso, i dati grezzi della bilancia e i nomi dei dispositivi Bluetooth vicini, esclusi quelli Apple. Rileggilo prima di pubblicarlo.": {
       "extractionState": "manual",
       "localizations": {
@@ -388,6 +422,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Backup non riuscito: %@"
+          }
+        }
+      }
+    },
+    "Bilancia": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilancia"
           }
         }
       }
@@ -460,6 +511,23 @@
         }
       }
     },
+    "Com'è andata": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it went"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com'è andata"
+          }
+        }
+      }
+    },
     "Compila da Apple Salute": {
       "extractionState": "manual",
       "localizations": {
@@ -507,6 +575,91 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connettibile"
+          }
+        }
+      }
+    },
+    "Continua su GitHub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue on GitHub"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua su GitHub"
+          }
+        }
+      }
+    },
+    "Copia il log": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia il log"
+          }
+        }
+      }
+    },
+    "Copyright © 2026 Konron84. Software libero con licenza GNU GPL v3 o successiva, senza alcuna garanzia. Puoi ridistribuirlo alle condizioni della licenza.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Konron84. Free software under the GNU GPL v3 or later, with absolutely no warranty. You may redistribute it under the terms of the license."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copyright © 2026 Konron84. Software libero con licenza GNU GPL v3 o successiva, senza alcuna garanzia. Puoi ridistribuirlo alle condizioni della licenza."
+          }
+        }
+      }
+    },
+    "Cosa miglioreresti?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you improve?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cosa miglioreresti?"
+          }
+        }
+      }
+    },
+    "Crediti": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Credits"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crediti"
           }
         }
       }
@@ -783,6 +936,23 @@
         }
       }
     },
+    "Funziona tutto": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything works"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funziona tutto"
+          }
+        }
+      }
+    },
     "Grasso": {
       "extractionState": "manual",
       "localizations": {
@@ -885,6 +1055,23 @@
         }
       }
     },
+    "Il log contiene il peso: non viene aggiunto da solo. Copialo e incollalo nel campo Log su GitHub.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The log contains your weight, so it is not added automatically. Copy it and paste it into the Log field on GitHub."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il log contiene il peso: non viene aggiunto da solo. Copialo e incollalo nel campo Log su GitHub."
+          }
+        }
+      }
+    },
     "Impedenza": {
       "extractionState": "manual",
       "localizations": {
@@ -953,6 +1140,23 @@
         }
       }
     },
+    "Informazioni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni"
+          }
+        }
+      }
+    },
     "Inizia": {
       "extractionState": "manual",
       "localizations": {
@@ -1004,6 +1208,23 @@
         }
       }
     },
+    "La composizione corporea è una stima. Chi porta un pacemaker o altri dispositivi impiantati non deve usare la misura dell'impedenza; segui sempre il manuale della bilancia.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body composition is an estimate. People with a pacemaker or other implanted devices must not use impedance measurement; always follow the scale's manual."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La composizione corporea è una stima. Chi porta un pacemaker o altri dispositivi impiantati non deve usare la misura dell'impedenza; segui sempre il manuale della bilancia."
+          }
+        }
+      }
+    },
     "La tua bilancia non funziona?": {
       "extractionState": "manual",
       "localizations": {
@@ -1017,6 +1238,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "La tua bilancia non funziona?"
+          }
+        }
+      }
+    },
+    "Licenza": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "License"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenza"
+          }
+        }
+      }
+    },
+    "Licenze di terzi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Third-party licenses"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenze di terzi"
           }
         }
       }
@@ -1055,6 +1310,57 @@
         }
       }
     },
+    "Log copiato": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log copied"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log copiato"
+          }
+        }
+      }
+    },
+    "Marca e modello": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brand and model"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca e modello"
+          }
+        }
+      }
+    },
+    "Marchi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trademarks"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marchi"
+          }
+        }
+      }
+    },
     "Massa magra": {
       "extractionState": "manual",
       "localizations": {
@@ -1085,6 +1391,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Massa ossea"
+          }
+        }
+      }
+    },
+    "Messaggio": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messaggio"
           }
         }
       }
@@ -1225,6 +1548,40 @@
         }
       }
     },
+    "Non viene rilevata": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not detected"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non viene rilevata"
+          }
+        }
+      }
+    },
+    "Note (facoltative)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes (optional)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note (facoltative)"
+          }
+        }
+      }
+    },
     "OK": {
       "extractionState": "manual",
       "localizations": {
@@ -1272,6 +1629,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pacchetti"
+          }
+        }
+      }
+    },
+    "Pagina GitHub e codice sorgente": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub page and source code"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina GitHub e codice sorgente"
           }
         }
       }
@@ -1344,6 +1718,23 @@
         }
       }
     },
+    "Pesata non invia dati a nessuno. Le pesate restano sull'iPhone e, se li attivi, in Apple Salute e nella cartella di backup.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata does not send data to anyone. Weighings stay on your iPhone and, if you turn them on, in Apple Health and the backup folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata non invia dati a nessuno. Le pesate restano sull'iPhone e, se li attivi, in Apple Salute e nella cartella di backup."
+          }
+        }
+      }
+    },
     "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata.": {
       "extractionState": "manual",
       "localizations": {
@@ -1357,6 +1748,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pesata non può scrivere il peso in Salute. Attivalo in Salute › Profilo › App › Pesata."
+          }
+        }
+      }
+    },
+    "Pesata non è un dispositivo medico. Non usarla per diagnosi, terapie o decisioni sulla salute: rivolgiti a un medico.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata is not a medical device. Do not use it for diagnosis, treatment or health decisions: ask a doctor."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata non è un dispositivo medico. Non usarla per diagnosi, terapie o decisioni sulla salute: rivolgiti a un medico."
+          }
+        }
+      }
+    },
+    "Pesata è nata da questi due progetti, che sono indipendenti dall'app. Realizzata interamente con Claude Opus 5.6 (Anthropic), tramite Claude Code.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata started from these two projects, which are independent of the app. Made entirely with Claude Opus 5.6 (Anthropic), using Claude Code."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesata è nata da questi due progetti, che sono indipendenti dall'app. Realizzata interamente con Claude Opus 5.6 (Anthropic), tramite Claude Code."
           }
         }
       }
@@ -1429,6 +1854,23 @@
         }
       }
     },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
     "Profilo": {
       "extractionState": "manual",
       "localizations": {
@@ -1442,6 +1884,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Profilo"
+          }
+        }
+      }
+    },
+    "Progetto amatoriale scritto interamente da un'intelligenza artificiale e fornito così com'è, senza garanzie. Nei limiti consentiti dalla legge, gli autori non rispondono di danni, perdita di dati o valori errati.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hobby project written entirely by an AI and provided as is, without warranty. To the extent permitted by law, the authors are not liable for damage, data loss or wrong values."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progetto amatoriale scritto interamente da un'intelligenza artificiale e fornito così com'è, senza garanzie. Nei limiti consentiti dalla legge, gli autori non rispondono di danni, perdita di dati o valori errati."
+          }
+        }
+      }
+    },
+    "Progetto indipendente e non commerciale, non affiliato, sponsorizzato o approvato da Laica S.p.A. o YoHealth. I nomi appartengono ai rispettivi titolari e sono usati solo per indicare la compatibilità.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Independent, non-commercial project, not affiliated with, sponsored or endorsed by Laica S.p.A. or YoHealth. The names belong to their respective owners and are used only to indicate compatibility."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progetto indipendente e non commerciale, non affiliato, sponsorizzato o approvato da Laica S.p.A. o YoHealth. I nomi appartengono ai rispettivi titolari e sono usati solo per indicare la compatibilità."
+          }
+        }
+      }
+    },
+    "Prova": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova"
           }
         }
       }
@@ -1493,6 +1986,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registra per una segnalazione"
+          }
+        }
+      }
+    },
+    "Registra un log": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra un log"
           }
         }
       }
@@ -1752,6 +2262,23 @@
         }
       }
     },
+    "Scrivi su GitHub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write on GitHub"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi su GitHub"
+          }
+        }
+      }
+    },
     "Segnale": {
       "extractionState": "manual",
       "localizations": {
@@ -1854,6 +2381,23 @@
         }
       }
     },
+    "Si apre GitHub con il modulo già compilato. Serve un account gratuito, e nulla viene inviato finché non confermi lì. Le segnalazioni sono pubbliche: non scrivere dati personali.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub opens with the form already filled in. You need a free account, and nothing is sent until you confirm there. Reports are public: do not include personal data."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si apre GitHub con il modulo già compilato. Serve un account gratuito, e nulla viene inviato finché non confermi lì. Le segnalazioni sono pubbliche: non scrivere dati personali."
+          }
+        }
+      }
+    },
     "Sincronizza con Salute": {
       "extractionState": "manual",
       "localizations": {
@@ -1867,6 +2411,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sincronizza con Salute"
+          }
+        }
+      }
+    },
+    "Solo il peso": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight only"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo il peso"
           }
         }
       }
@@ -1922,6 +2483,23 @@
         }
       }
     },
+    "Suggerimento": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestion"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggerimento"
+          }
+        }
+      }
+    },
     "Sì, salva": {
       "extractionState": "manual",
       "localizations": {
@@ -1973,6 +2551,23 @@
         }
       }
     },
+    "Testo della GNU GPL v3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GNU GPL v3 text"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testo della GNU GPL v3"
+          }
+        }
+      }
+    },
     "Tieni l'app aperta e sali a piedi nudi: la pesata si salva da sola.": {
       "extractionState": "manual",
       "localizations": {
@@ -1986,6 +2581,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tieni l'app aperta e sali a piedi nudi: la pesata si salva da sola."
+          }
+        }
+      }
+    },
+    "Tipo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
           }
         }
       }
@@ -2075,6 +2687,23 @@
         }
       }
     },
+    "Valori sbagliati": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong values"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valori sbagliati"
+          }
+        }
+      }
+    },
     "Verrà rimossa anche da Apple Salute.": {
       "extractionState": "manual",
       "localizations": {
@@ -2088,6 +2717,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verrà rimossa anche da Apple Salute."
+          }
+        }
+      }
+    },
+    "Versione": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione"
           }
         }
       }

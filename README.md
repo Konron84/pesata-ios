@@ -23,6 +23,8 @@ in the simulator. We want to hear about **both successes and failures**:
 - **suggestions** about features, design and translations.
 
 [**Open a report**](../../issues/new/choose): scale model, iPhone, iOS and how it went are enough.
+You can also start from the app, in **Profile › Write on GitHub**: it opens the form already filled in. A free GitHub account is
+required.
 
 ### How to send a log
 Mostly useful if the scale is not detected or the values are wrong:

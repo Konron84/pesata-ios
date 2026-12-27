@@ -23,6 +23,7 @@ solo nel simulatore. Ci interessano **sia le prove riuscite sia quelle fallite**
 - **suggerimenti** su funzioni, grafica e traduzioni.
 
 [**Apri una segnalazione**](../../issues/new/choose): bastano modello di bilancia, iPhone, iOS e com'è andata.
+Puoi partire anche dall'app, da **Profilo › Scrivi su GitHub**: apre il modulo già compilato. Serve un account GitHub gratuito.
 
 ### Come inviare un log
 Serve soprattutto se la bilancia non viene rilevata o i valori sono sbagliati:

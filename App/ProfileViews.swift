@@ -106,6 +106,8 @@ struct SettingsView: View {
                 BackupSection()
                 Section {
                     NavigationLink("Diagnostica bilancia") { DiagnosticsView() }
+                    NavigationLink("Scrivi su GitHub") { ReportView() }
+                    NavigationLink("Informazioni") { AboutView() }
                 } footer: {
                     Text("La composizione corporea è una stima, non un dato medico. Le modifiche al profilo valgono dalle pesate successive.")
                 }
@@ -204,7 +206,7 @@ struct CaptureSection: View {
                 LabeledContent("Pacchetti", value: "\(log.lines.count)")
                 LabeledContent("Dispositivi", value: "\(log.deviceCount)")
                 if !model.isCapturing, !log.lines.isEmpty {
-                    let text = log.report(app: Self.version, system: UIDevice.current.systemVersion)
+                    let text = log.report(app: AboutView.version, system: UIDevice.current.systemVersion)
                     NavigationLink("Rileggi il log") {
                         ScrollView {
                             Text(text).font(.caption2.monospaced()).textSelection(.enabled)
@@ -213,6 +215,7 @@ struct CaptureSection: View {
                         .navigationTitle("Log")
                     }
                     ShareLink("Condividi il log", item: text)
+                    NavigationLink("Scrivi su GitHub") { ReportView() }
                 }
             }
         } header: {
@@ -221,6 +224,4 @@ struct CaptureSection: View {
             Text("Avvia la registrazione e pesati: dura al massimo un minuto. Il log contiene il peso, i dati grezzi della bilancia e i nomi dei dispositivi Bluetooth vicini, esclusi quelli Apple. Rileggilo prima di pubblicarlo.")
         }
     }
-
-    private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
 }
