@@ -91,7 +91,13 @@ but anyone who redistributes it, modified or not, must keep the copyright notice
 license. Third-party parts remain under their MIT license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Credits
-App made entirely with Claude Opus 5.6 (Anthropic), using Claude Code.
+Pesata started from these two projects and would not exist without them. Thanks to their authors:
+- [**piggei/laica-ps7002-ble-research**](https://github.com/piggei/laica-ps7002-ble-research): documentation of the Bluetooth
+  protocol and the body composition formulas used by Pesata (MIT license, see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+- [**giazack/Laica-BLE-Scale**](https://github.com/giazack/Laica-BLE-Scale): Home Assistant integration for the Laica PS7002L,
+  consulted as a protocol reference. Pesata does not include its code.
 
-Protocol and formulas: https://github.com/piggei/laica-ps7002-ble-research (MIT, see
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Other reference: https://github.com/giazack/Laica-BLE-Scale
+Both projects are independent of Pesata: for problems with this app, write here, not to them.
+
+App made entirely with Claude Opus 5.6 (Anthropic), using Claude Code.

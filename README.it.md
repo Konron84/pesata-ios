@@ -92,7 +92,13 @@ sorgente e usare la stessa licenza. Le parti di terzi restano sotto la loro lice
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Crediti
-App realizzata interamente con Claude Opus 5.6 (Anthropic), tramite Claude Code.
+Pesata è nata da questi due progetti, senza i quali non esisterebbe. Grazie ai loro autori:
+- [**piggei/laica-ps7002-ble-research**](https://github.com/piggei/laica-ps7002-ble-research): documentazione del protocollo
+  Bluetooth e formule della composizione corporea usate da Pesata (licenza MIT, vedi
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+- [**giazack/Laica-BLE-Scale**](https://github.com/giazack/Laica-BLE-Scale): integrazione per Home Assistant della Laica PS7002L,
+  consultata come riferimento per il protocollo. Pesata non ne include il codice.
 
-Protocollo e formule: https://github.com/piggei/laica-ps7002-ble-research (MIT, vedi
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)). Altro riferimento: https://github.com/giazack/Laica-BLE-Scale
+I due progetti sono indipendenti da Pesata: per problemi con questa app scrivi qui, non a loro.
+
+App realizzata interamente con Claude Opus 5.6 (Anthropic), tramite Claude Code.
