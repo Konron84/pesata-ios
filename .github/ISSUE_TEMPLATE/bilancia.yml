@@ -1,0 +1,48 @@
+name: Prova con una bilancia / Scale report
+description: Funziona o non funziona con la tua bilancia? / Does it work with your scale?
+title: "[Bilancia] marca e modello"
+labels: [bilancia]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Questa pagina è pubblica.** Il log contiene il peso misurato e i nomi dei dispositivi Bluetooth vicini: rileggilo e togli ciò che non vuoi mostrare.
+
+        **This page is public.** The log contains the measured weight and the names of nearby Bluetooth devices: review it before posting.
+  - type: input
+    id: scale
+    attributes:
+      label: Marca e modello / Brand and model
+      placeholder: Laica PS7003
+    validations: { required: true }
+  - type: dropdown
+    id: result
+    attributes:
+      label: Risultato / Result
+      options:
+        - Funziona tutto / Everything works
+        - Solo il peso / Weight only
+        - Valori sbagliati / Wrong values
+        - Non viene rilevata / Not detected
+    validations: { required: true }
+  - type: input
+    id: phone
+    attributes:
+      label: iPhone, iOS, versione di Pesata / iPhone, iOS and app version
+    validations: { required: true }
+  - type: input
+    id: display
+    attributes:
+      label: Peso mostrato dalla bilancia durante il log / Weight on the scale display while recording
+      description: Serve per trovarlo nei dati grezzi. Puoi pesare un oggetto. / Needed to find it in the raw data. You can weigh an object instead.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Profilo › Diagnostica bilancia › Registra per una segnalazione"
+      render: text
+  - type: textarea
+    id: notes
+    attributes:
+      label: Altro / Notes
+      description: App originale della bilancia, cosa hai visto / Original companion app, what happened
